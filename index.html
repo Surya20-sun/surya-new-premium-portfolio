@@ -6,6 +6,40 @@
 <meta name="description" content="Boreddy Surya Prakash Reddy — B.Tech CSE student and aspiring software developer.">
 <title>Boreddy Surya Prakash Reddy | Futuristic Portfolio</title>
 <style>
+  /* FIX: Profile card and floating labels */
+.profile-card {
+  position: relative;
+  z-index: 3;
+  width: min(330px, 82vw);
+  overflow: hidden;
+}
+
+.profile-card h3 {
+  font-size: clamp(14px, 3.5vw, 18px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.float-chip {
+  z-index: 1;
+  max-width: 180px;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .float-chip {
+    display: none;
+  }
+
+  .visual {
+    overflow: hidden;
+    min-height: 390px;
+  }
+
+  .profile-card {
+    width: min(330px, 88vw);
+  }
+}
 :root{
   --bg:#060d1b;--bg2:#0a1427;--surface:rgba(15,29,53,.72);--surface2:#10213b;
   --line:rgba(119,177,221,.18);--text:#eff7ff;--muted:#9fb2c9;
