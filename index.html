@@ -192,9 +192,11 @@ dbRequest.onerror=()=>{$("certStatus").textContent="Certificate storage is unava
 $("addCert").addEventListener("click",()=>{const title=$("certTitle").value.trim(),file=$("certFile").files[0];if(!certDB){$("certStatus").textContent="Storage is loading. Try again.";return}if(!title||!file){$("certStatus").textContent="Enter a title and choose a file.";return}if(file.size>10*1024*1024){$("certStatus").textContent="File must be 10 MB or smaller.";return}if(file.type!=="application/pdf"&&!file.type.startsWith("image/")){$("certStatus").textContent="Choose a PDF or image file.";return}const tx=certDB.transaction("certificates","readwrite");tx.objectStore("certificates").add({title,name:file.name,blob:file});tx.oncomplete=()=>{$("certTitle").value="";$("certFile").value="";$("certStatus").textContent="Certificate saved in this browser.";listCertificates()};tx.onerror=()=>{$("certStatus").textContent="Could not save certificate."}});
 function listCertificates(){if(!certDB)return;const list=$("certList");list.replaceChildren();const req=certDB.transaction("certificates","readonly").objectStore("certificates").openCursor();req.onsuccess=e=>{const cursor=e.target.result;if(!cursor)return;const item=cursor.value,row=document.createElement("div");row.className="glass cert-item";const name=document.createElement("span");name.textContent=item.title+" · "+item.name;const actions=document.createElement("div");actions.className="cert-actions";const view=document.createElement("button");view.className="btn mini";view.textContent="View";view.onclick=()=>{const url=URL.createObjectURL(item.blob);window.open(url,"_blank","noopener");setTimeout(()=>URL.revokeObjectURL(url),60000)};const del=document.createElement("button");del.className="btn mini";del.textContent="Delete";del.onclick=()=>{if(confirm("Delete this certificate from this browser?")){const tx=certDB.transaction("certificates","readwrite");tx.objectStore("certificates").delete(item.id);tx.oncomplete=listCertificates}};actions.append(view,del);row.append(name,actions);list.append(row);cursor.continue()};}
 
-<!-- Supabase Connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js">
 
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<script>
 const SUPABASE_URL = "https://bqqijkglnezsaqiklykv.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8NaGhmR5V-Xi_mwmYuBz8g_t3zCq_91";
@@ -203,6 +205,7 @@ const portfolioSupabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
 console.log("Supabase connection initialized!");
 </script>
 </body>
