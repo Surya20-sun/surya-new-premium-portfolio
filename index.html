@@ -208,6 +208,18 @@ const portfolioSupabase = window.supabase.createClient(
 );
 
 console.log("Supabase connection initialized!");
+  <!-- Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+const SUPABASE_URL = "https://bqqijkglnezsaqiklykv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8NaGhmR5V-Xi_mwmYuBz8g_t3zCq_91";
+
+const portfolioSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("Supabase connection initialized");
 </script>
 </body>
 </html>
