@@ -193,7 +193,7 @@ $("addCert").addEventListener("click",()=>{const title=$("certTitle").value.trim
 function listCertificates(){if(!certDB)return;const list=$("certList");list.replaceChildren();const req=certDB.transaction("certificates","readonly").objectStore("certificates").openCursor();req.onsuccess=e=>{const cursor=e.target.result;if(!cursor)return;const item=cursor.value,row=document.createElement("div");row.className="glass cert-item";const name=document.createElement("span");name.textContent=item.title+" · "+item.name;const actions=document.createElement("div");actions.className="cert-actions";const view=document.createElement("button");view.className="btn mini";view.textContent="View";view.onclick=()=>{const url=URL.createObjectURL(item.blob);window.open(url,"_blank","noopener");setTimeout(()=>URL.revokeObjectURL(url),60000)};const del=document.createElement("button");del.className="btn mini";del.textContent="Delete";del.onclick=()=>{if(confirm("Delete this certificate from this browser?")){const tx=certDB.transaction("certificates","readwrite");tx.objectStore("certificates").delete(item.id);tx.oncomplete=listCertificates}};actions.append(view,del);row.append(name,actions);list.append(row);cursor.continue()};}
 
 <!-- Supabase Connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
 <script>
 const SUPABASE_URL = "https://bqqijkglnezsaqiklykv.supabase.co";
